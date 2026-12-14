@@ -4,7 +4,8 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const SOURCE = 'Socialmannen/codex-skills';
+export const SOURCE = 'dedquist/codex-skills';
+export const LEGACY_SOURCE = 'Socialmannen/codex-skills';
 export const MARKER = 'assets/.codex-skills-source.json';
 export const BUCKETS = ['engineering', 'growth', 'productivity', 'security', 'seo', 'delivery'];
 export const NAME_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;

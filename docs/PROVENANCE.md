@@ -1,6 +1,6 @@
 # Ursprung och licens
 
-Samlingen bygger på [Socialmannen/skills](https://github.com/Socialmannen/skills), låst till revision [e09293227511c642ac5e00c2f4b775f1d01bd911](https://github.com/Socialmannen/skills/tree/e09293227511c642ac5e00c2f4b775f1d01bd911). Den revisionen innehåller de 28 skills som granskades före flytten.
+Samlingen bygger på [dedquist/skills](https://github.com/dedquist/skills), låst till revision [e09293227511c642ac5e00c2f4b775f1d01bd911](https://github.com/dedquist/skills/tree/e09293227511c642ac5e00c2f4b775f1d01bd911). Den revisionen innehåller de 28 skills som granskades före flytten.
 
 Detta är ett nytt, fristående repo med en egen Git-historik. Föregångaren lämnas oförändrad. Skillnamnen har behållits för att göra övergången begriplig. Instruktionerna har skrivits om för Codex och referenserna har anpassats. Fyra referensfiler har i huvudsak behållits och redigerats: katalogen för extremdata, glossary-format samt exemplen för tester och mocking.
 

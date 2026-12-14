@@ -3,7 +3,7 @@ import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, re
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inside, MARKER, readCatalog, ROOT, SOURCE, treeDigest } from './lib.mjs';
+import { inside, LEGACY_SOURCE, MARKER, readCatalog, ROOT, SOURCE, treeDigest } from './lib.mjs';
 
 const HELP = [
   'Usage: node scripts/install-skills.mjs [options] [skill names]',
@@ -91,7 +91,7 @@ export function installSkills(options, { root = ROOT, userHome = homedir(), move
       let marker;
       try { marker = JSON.parse(readFileSync(markerPath, 'utf8')); }
       catch { throw new Error('Invalid installation marker: ' + markerPath); }
-      if (marker.source !== SOURCE || marker.name !== item.name) {
+      if ((marker.source !== SOURCE && marker.source !== LEGACY_SOURCE) || marker.name !== item.name) {
         throw new Error('Refusing to replace an unmanaged skill: ' + output);
       }
       if (marker.digest !== treeDigest(output)) {

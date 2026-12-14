@@ -1,6 +1,6 @@
 # Codex Skills för hemsidor och webbappar
 
-33 fokuserade skills för Codex, med svenska användningsfraser och stöd för webbprojekt och mobilappar. Samlingen bygger på Socialmannen/skills och har anpassats för terminal, Git, projektets faktiska verktyg och verifiering i webbläsare.
+33 fokuserade skills för Codex, med svenska användningsfraser och stöd för webbprojekt och mobilappar. Samlingen bygger på dedquist/skills och har anpassats för terminal, Git, projektets faktiska verktyg och verifiering i webbläsare.
 
 Börja med startgruppen på tio skills och lägg till efter behov. Samlingen täcker även webbläsarkontroll, förhandspublicering, Git/PR och leverans till appbutiker.
 
@@ -11,7 +11,7 @@ Du behöver Node.js 22 eller nyare för verktygen i detta repo. Ingen npm-instal
 Har du fått samlingen som ZIP: packa upp den, öppna den uppackade katalogen och börja med installationsskriptet nedan. För att publicera kopian i ett eget repo, följ [publiceringsguiden](docs/PUBLISH.md).
 
 ~~~bash
-git clone https://github.com/Socialmannen/codex-skills.git
+git clone https://github.com/dedquist/codex-skills.git
 cd codex-skills
 node scripts/install-skills.mjs --list
 ~~~

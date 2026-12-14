@@ -12,7 +12,7 @@ Kör följande i den uppackade codex-skills-katalogen, med Git och en inloggad G
 git init -b main
 git add .
 git commit -m "Create Codex web skills collection"
-gh repo create Socialmannen/codex-skills --public --source . --remote origin --push
+gh repo create YOUR_GITHUB_USERNAME/codex-skills --public --source . --remote origin --push
 ~~~
 
 Byt ägare, namn och synlighet om du vill ha en annan destination. Lägg inte in en token i kommandot eller i remote-URL:en.

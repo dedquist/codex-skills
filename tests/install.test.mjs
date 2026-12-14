@@ -14,7 +14,7 @@ test('starter installation copies the selected workflow, references and source m
   assert.equal(readFileSync(join(f.installed('alpha'), 'references', 'details.md'), 'utf8'),
     readFileSync(join(f.source('alpha'), 'references', 'details.md'), 'utf8'));
   const marker = JSON.parse(readFileSync(join(f.installed('alpha'), MARKER), 'utf8'));
-  assert.equal(marker.source, 'Socialmannen/codex-skills');
+  assert.equal(marker.source, 'dedquist/codex-skills');
   assert.equal(marker.digest, treeDigest(f.installed('alpha')));
 });
 
@@ -56,6 +56,16 @@ test('replace updates an unmodified managed installation', t => {
   writeFileSync(join(f.source('alpha'), 'references', 'details.md'), '# Updated details\n');
   installSkills({ target: f.target, replace: true }, f);
   assert.equal(readFileSync(join(f.installed('alpha'), 'references', 'details.md'), 'utf8'), '# Updated details\n');
+});
+
+test('replace migrates an unmodified installation from the previous GitHub owner', t => {
+  const f = fixture(t);
+  installSkills({ target: f.target }, f);
+  const markerPath = join(f.installed('alpha'), MARKER);
+  const marker = JSON.parse(readFileSync(markerPath, 'utf8'));
+  writeFileSync(markerPath, JSON.stringify({ ...marker, source: 'Socialmannen/codex-skills' }));
+  installSkills({ target: f.target, replace: true }, f);
+  assert.equal(JSON.parse(readFileSync(markerPath, 'utf8')).source, 'dedquist/codex-skills');
 });
 
 test('replace refuses edited and unmanaged skills without altering their files', t => {
