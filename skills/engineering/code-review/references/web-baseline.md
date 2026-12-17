@@ -19,6 +19,10 @@ Read the applicable parts when reviewing a web change. Project-specific contract
 - Appropriate metadata and navigation for public routes.
 - Existing design tokens and component variants respected where practical.
 
+## Browser support
+
+- Use Browser Baseline as a compatibility signal, not the project’s support policy. Check the exact API behavior (including relevant subfeatures) on the oldest supported affected browsers or WebViews. Validate an accessible fallback and distinguish documentation from a browser result.
+
 ## Maintainability and evidence
 
 - Repeated business rules consolidated when this improves locality.

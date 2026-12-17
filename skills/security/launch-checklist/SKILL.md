@@ -1,6 +1,6 @@
 ---
 name: launch-checklist
-description: "Use before a launch or major release to assess configuration, flows, accessibility, performance, and recoverability. Används vid lansering, publicering och är vi redo att gå live."
+description: "Assess general release readiness; use app-store-readiness for store submission. Används vid lanseringskontroll och är vi redo att gå live."
 ---
 
 # Launch Checklist

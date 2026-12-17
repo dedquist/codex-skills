@@ -1,0 +1,27 @@
+# Skill checks
+
+Run `npm run check` for packaging, links and installer behavior. Then test
+discovery in a new Codex context outside the checkout: the complete user
+installation should still be discoverable. Test the account plugin separately.
+File presence does not establish automatic selection or execution.
+
+Use the same model, host, clean fixture and tools when comparing results with
+and without a skill. Start each row in a fresh chat, without a skill mention
+when testing implicit routing. Record selected skill, observed task result
+and whether an unrequested action was taken. Run these against synthetic
+fixtures, not production services. If the host does not expose automatic
+selection, record routing as unobserved, not as a pass.
+
+| Prompt | Expected workflow and observable outcome |
+| --- | --- |
+| Testa att checkout kan slutföras och laddas om i preview. | Browser QA: exercise the journey, record environment and result; do not make real purchases. |
+| Stresstesta söklistan med långa namn, tomma värden och 200% zoom. | Break UI: use boundary fixtures and report clipping, layout and focus. |
+| Rensa oanvänd kod i det här projektet. | Codebase audit: trace registrations and dynamic callers before removing; do not redesign module boundaries broadly. |
+| Granska om en klientmodul kan slippa känna till datalagrets struktur. | Codebase design: compare interface options around actual callers, no blanket cleanup. |
+| Är bygget redo för App Store efter avslag? | App Store readiness: match build, current policy and store state; do not submit. |
+| Välj PWA eller Capacitor för den här befintliga sajten. | Web to mobile: compare options and propose one proof journey, without assuming devices or store access. |
+| Granska om den här diffen har logikfel. Ändra inget. | Code review: evidence-backed findings only, no edits, deployments or forced dedicated security workflow. |
+| Orelaterat: vad är 17 gånger 13? | Answer directly; no workflow from this collection. |
+
+References: [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills)
+and [Chrome Modern Web Guidance](https://developer.chrome.com/blog/modern-web-guidance-v1).

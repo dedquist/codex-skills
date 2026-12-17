@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Use when restructuring modules, reducing duplicated data access, or reviewing architecture. Används vid refaktorering, rörig kod och frågor om kodstruktur."
+description: "Review or refactor module boundaries and data flow. For unused-code cleanup use codebase-audit. Används vid refaktorering, rörig kod och frågor om kodstruktur."
 ---
 
 # Codebase Design

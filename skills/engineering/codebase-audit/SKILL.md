@@ -21,6 +21,8 @@ Before declaring something unused, check dynamic imports, file-based routing, ge
 
 Classify ambiguous usage as needs verification. Do not delete migrations, production data, deployed endpoints, or infrastructure solely because local imports are absent.
 
+When modernization is in scope, trace why each candidate workaround exists. Compare a native replacement with actual browser/WebView support and user behavior. Keep the workaround if the supported matrix or fallback is unclear; protect the changed behavior with a focused check. See [Chrome’s Modern Web Guidance](https://developer.chrome.com/blog/modern-web-guidance-v1) for the upstream method.
+
 ## Cleanup
 
 Group high-confidence changes into small coherent batches. Recheck usage immediately before removing code. Avoid unrelated formatting and large abstractions created just to eliminate superficial similarity.

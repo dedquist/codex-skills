@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Use when test-first development is requested or important behavior needs regression coverage. Används vid testdriven utveckling, tester för affärslogik och regressionstester."
+description: "Design a behavioral regression test or work test-first. Use diagnosing-bugs when the root cause is unknown. Används vid TDD och tester för affärslogik."
 ---
 
 # Test-Driven Development
