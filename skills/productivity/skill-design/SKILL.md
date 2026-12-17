@@ -18,7 +18,7 @@ Check current [Codex skill documentation](https://developers.openai.com/codex/sk
 - One skill should answer a recognizable task, with a clear boundary from neighboring skills.
 - Use a concise name and description that explain when to use it. Include a few natural Swedish phrases; keyword matches do not guarantee activation.
 - Put the workflow in SKILL.md and detail in references with an explicit reason to read each file.
-- Include scripts for deterministic repetitive checks when they justify maintenance.
+- Prefer instructions alone. Add scripts only for recurring deterministic work; run them against representative inputs. Keep each skill usable without sibling folders or tools specific to a different host.
 - Treat design heuristics as choices, not platform requirements.
 - Respect the user's scope and existing authorization; avoid redundant confirmation steps.
 - Discover tools, commands, ports, and framework before depending on them.
@@ -30,6 +30,6 @@ Local Codex discovery uses .agents/skills at project scope and ~/.agents/skills 
 
 In this repository, use the documented two-field frontmatter convention and run npm run check after changes. Update catalog.json, README indexes, and the changelog when needed.
 
-Try representative positive and negative requests in an actual Codex session if activation behavior is in scope. File validation establishes packaging integrity, not that semantic activation will always happen.
+Use positive, neighboring and should-not-trigger prompts to check routing. For substantial rewrites, compare task outcomes with and without the skill using the same model and fixture; define the expected behavior first. Separate manifest validation, host discovery, routing and actual task outcomes. Do not claim any stage you did not run.
 
 Editing a skill collection does not itself authorize installing it globally, publishing it, or changing another project's instructions.

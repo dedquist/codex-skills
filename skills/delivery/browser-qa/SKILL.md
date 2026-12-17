@@ -1,6 +1,6 @@
 ---
 name: browser-qa
-description: "Use when testing a website or web app in a browser, checking responsive behavior, or verifying a UI change. Används vid testa hemsidan, webbläsarkontroll och verifiera användarflöden."
+description: "Verify a website flow or UI change in a browser and record what actually ran. For layout stress tests use break-ui. Används vid webbläsarkontroll och verifiering av användarflöden."
 ---
 
 # Browser QA

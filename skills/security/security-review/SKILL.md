@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: "Use when assessing web-app vulnerabilities, authorization, secrets, or sensitive integrations. Används vid säkerhetsgranskning och frågor om åtkomst till andra användares data."
+description: "Review web-app trust boundaries, authorization, secrets or sensitive integrations. Use code-review for a general diff review. Används vid säkerhetsgranskning och åtkomstkontroll."
 ---
 
 # Security Review
@@ -25,9 +25,9 @@ Read [references/attack-surface.md](references/attack-surface.md) to guide disco
 
 For each candidate trace attacker-controlled input, checks in between, the reachable sensitive operation, and the result an attacker could obtain.
 
-Read [references/false-positive-rules.md](references/false-positive-rules.md). Prefer a safe reproduction when available, including a negative unauthorized case and a positive legitimate case.
+Read [references/false-positive-rules.md](references/false-positive-rules.md). Use existing defensive tests or synthetic access-control assertions: the authorized test identity succeeds and an unrelated identity is denied. Do not construct exploit payloads or operational intrusion workflows.
 
-Strong static evidence can support a finding when runtime access is unavailable. Label what is statically established, reproduced, or still uncertain. Do not discard a reachable flaw merely because a live exploit cannot be run.
+Strong static evidence can support a finding when runtime access is unavailable. Label what is statically established, verified by a defensive test, or still uncertain. Do not discard a reachable flaw merely because runtime evidence is unavailable.
 
 Do not report public API keys, source maps, or missing headers as vulnerabilities without a concrete impact path. Calibrate severity from actual privilege, prerequisites, affected data, and scope.
 

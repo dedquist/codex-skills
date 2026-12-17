@@ -35,4 +35,4 @@ Attach a created or actively worked-on PR to the chat when the host provides tha
 
 Read actual failing job logs rather than guessing from a red status. Read [references/ci-checks.md](references/ci-checks.md) when diagnosing checks.
 
-Fix failures when requested, rerun the affected checks, and report inaccessible external-provider results accurately. Opening a PR does not authorize merging, enabling auto-merge, or production deployment.
+Fix failures when requested, rerun the affected checks, and report inaccessible external-provider results accurately. Opening a PR does not authorize merging, enabling auto-merge, or production deployment. Before an authorized merge, verify the reviewed head SHA, target and required checks; stop if the head changed. After an ambiguous write, read back its state before retrying.

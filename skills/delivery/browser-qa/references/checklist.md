@@ -7,6 +7,7 @@ Select rows that match the change rather than testing every combination on every
 | Identity | Signed out, fresh account, returning user, authorized secondary role |
 | Data | Realistic populated state, empty result, missing optional fields, long text |
 | Request | Success, validation failure, server/network error, repeated submission |
+| Browser compatibility | Minimum affected browser/OS or installed WebView, exact feature behavior, and fallback; viewport emulation does not switch engines |
 | View | Representative phone and desktop widths, relevant landscape, 200% zoom |
 | Input | Pointer/touch as available, keyboard, focused controls, accessible labels |
 | Forms and overlays | Relevant validation errors and focus recovery; dialog dismissal and focus return; composition input when custom Enter shortcuts are used |

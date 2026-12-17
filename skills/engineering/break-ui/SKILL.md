@@ -1,6 +1,6 @@
 ---
 name: break-ui
-description: "Use when checking layout resilience, overflow, fallbacks, or launch readiness. Används vid stresstest av gränssnitt, lång text och edge cases i layouten."
+description: "Stress-test layout with extreme or missing data, narrow screens and zoom. For ordinary browser flow verification use browser-qa. Används vid stresstest av gränssnitt och layoutens gränsfall."
 ---
 
 # Break UI

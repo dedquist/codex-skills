@@ -1,6 +1,10 @@
 # Changelog
 
-## Ej publicerat
+## 1.1.0 - 2026-12-17
+
+- Granskat samtliga 33 skills mot OpenAI:s vägledning. Renodlat överlappande aktivering, flyttat villkorade mobilchecklistor till referenser och förtydligat verifiering och externa skrivningar. Alla befintliga skillnamn är kvar.
+- Lagt till stödpolicy och faktiska webbläsare/WebViews i webbläsargranskning, samt en avgränsad väg för att testa moderna ersättare till gamla workarounds.
+- Lagt till [fall för att testa discovery, aktivering och utfall](docs/SKILL-EVALS.md).
 
 - Tydliggjort appägarens checklista för HTTPS-staging, separat testdatabas, hemliga servervariabler och skillnaden mellan intern appport och publik URL. Lagt till SBS som markerat portexempel och varning mot att exponera databasportar.
 - Utökat web-to-mobile-app med ett återanvändbart upplägg för isolerad iOS- och Android-testning: staging-backend, lokal Supabase, HTTPS/nätverksväg, simulatorer, fysiska enheter och tydlig evidens per plattform.

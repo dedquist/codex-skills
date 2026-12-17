@@ -26,7 +26,7 @@ Read [references/deployment-checklist.md](references/deployment-checklist.md) be
 
 ## Deploy
 
-Deploy when the user requested it and the account/project/target are clear. Default to preview when the request does not explicitly call for production.
+Deploy when the user requested it and the account/project/target are clear. For a request to deploy with no named target, use an existing non-production preview only if its audience and backend boundaries are clear. A request to diagnose a deployment is not itself a request to redeploy.
 
 Do not change a site's audience, create paid resources, or modify unrelated provider settings merely to obtain a URL. Ask only for a material missing choice or required access.
 
