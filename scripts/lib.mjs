@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// SPDX-FileCopyrightText: 2026 Daniel Edquist
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';

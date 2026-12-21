@@ -4,7 +4,7 @@
   "private": true,
   "description": "Focused Codex skills for websites and web apps, with Swedish triggers.",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN README.md",
   "engines": { "node": ">=22" },
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",

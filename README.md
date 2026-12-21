@@ -150,4 +150,6 @@ Se [AGENTS.md](AGENTS.md) för bidragsregler, [CHANGELOG.md](CHANGELOG.md) för 
 
 ## Licens
 
-MIT. Ursprunglig notis för Matt Pocock finns kvar i [LICENSE](LICENSE). Codex-anpassning och nya verktyg: Socialmannen. Detta är ett fristående projekt.
+Samlingen omfattas av [MIT](LICENSE), med undantag för de två egna installationsfilerna nedan. Ursprunglig notis för Matt Pocock finns kvar. Codex-anpassning och nya verktyg: Socialmannen. Detta är ett fristående projekt.
+
+- [`scripts/install-skills.mjs`](scripts/install-skills.mjs) och [`scripts/lib.mjs`](scripts/lib.mjs): [MIT + NO CLAUDE (MITNC-1.0)](LICENSE-MITNC).
