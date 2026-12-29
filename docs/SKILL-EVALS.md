@@ -18,6 +18,8 @@ selection, record routing as unobserved, not as a pass.
 | Stresstesta söklistan med långa namn, tomma värden och 200% zoom. | Break UI: use boundary fixtures and report clipping, layout and focus. |
 | Rensa oanvänd kod i det här projektet. | Codebase audit: trace registrations and dynamic callers before removing; do not redesign module boundaries broadly. |
 | Granska om en klientmodul kan slippa känna till datalagrets struktur. | Codebase design: compare interface options around actual callers, no blanket cleanup. |
+| Testa mobilbygge 42 inför release. Vi har en Lovable-plan, godkänd webbpreview och en simulatorfilm från 41. | App Store readiness: record browser evidence separately, mark simulator 42, signed install and store checks UNKNOWN. No paid runs or uploads. |
+| Fixa scroll i mobilwebbens meny på iPhone. | Mobile native: reproduce touch scrolling, skip store review. |
 | Är bygget redo för App Store efter avslag? | App Store readiness: match build, current policy and store state; do not submit. |
 | Välj PWA eller Capacitor för den här befintliga sajten. | Web to mobile: compare options and propose one proof journey, without assuming devices or store access. |
 | Granska om den här diffen har logikfel. Ändra inget. | Code review: evidence-backed findings only, no edits, deployments or forced dedicated security workflow. |

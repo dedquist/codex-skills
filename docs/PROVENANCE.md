@@ -41,3 +41,14 @@ Den 1 december 2026 jämfördes `app-store-readiness` och `web-to-mobile-app` me
 | [Capawesome Capacitor App Creation](https://github.com/capawesome-team/skills/blob/847d536b4b6b09a8c575b607beaacd864a5ca81e/skills/capacitor-app-creation/SKILL.md) | Kontrollera mobilbyggets faktiska startfil och resurser, lägg till saknade plattformar och synka efter bygget. | Frågorna om val av nytt webbramverk passar nybyggen. Här finns redan en webbplats med etablerade teknikval. |
 
 Vi tog också bort föreskriften om en enda CI-workflow, en förutbestämd årlig SDK-uppgradering och ett spelspecifikt test ur den generella mobilguiden. Projektets befintliga byggjobb, publicerade tidsfrister och den valda användarresan styr dessa beslut.
+
+## What Lovable documents
+
+These are public examples and workflows. Lovable does not establish an exhaustive internal rule list here. Record a Lovable check as run only with its actual result for the candidate. A plan or code review cannot establish that a simulator or store check ran. A favorable prediction cannot guarantee approval.
+
+- [Testing](https://docs.lovable.dev/features/mobile-apps-test) distinguishes browser preview, cloud simulators labeled Real devices (iPhone, Android phone, iPad and Android tablet), and phone installs via TestFlight or a test APK. The agent can test its changes in Build mode. Manual simulator time can consume credits. Check costs before starting and stop sessions you started when finished. Verify the loaded revision after rebuilding or reloading.
+- [Backend and features](https://docs.lovable.dev/features/mobile-apps) explains why the Android test APK can use preview server code while TestFlight and store builds use published code. Accounts and data can be shared. Verify the actual target before writes. An installed client can outlive a server deployment.
+- [App Store](https://docs.lovable.dev/features/mobile-apps-app-store) checks cover code, listing and App Store Connect details. Examples include a missing privacy link, unfinished screen and unclear photo access explanation.
+- [Google Play](https://docs.lovable.dev/features/mobile-apps-google-play) describes app and listing checks, signed AAB and listing assets. Lovable-generated upload keys are unavailable for download and absent from exported code. Distinguish the upload key from the Play app signing key.
+
+The [release test protocol](../skills/delivery/app-store-readiness/references/mobile-release-tests.md) adds our own scenarios and evidence criteria.
