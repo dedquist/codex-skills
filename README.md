@@ -133,7 +133,7 @@ Stjärnan anger att skillen ingår i startgruppen.
 
 | Skill | Innehåll |
 | --- | --- |
-| [app-store-readiness](skills/delivery/app-store-readiness/SKILL.md) | App Store and Google Play review, rejection research, installed WebView evidence and data rights. |
+| [app-store-readiness](skills/delivery/app-store-readiness/SKILL.md) | App Store and Google Play review, rejection research, mobile release tests, installed WebView evidence and data rights. |
 | [browser-qa](skills/delivery/browser-qa/SKILL.md) | Exercise real browser flows and document what was verified. |
 | [git-pr](skills/delivery/git-pr/SKILL.md) | Deliver scoped changes through commits, PRs and relevant CI checks. |
 | [preview-deploy](skills/delivery/preview-deploy/SKILL.md) | Prepare and verify a preview using the project's hosting setup. |

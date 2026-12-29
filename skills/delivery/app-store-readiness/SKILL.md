@@ -1,6 +1,6 @@
 ---
 name: app-store-readiness
-description: "Audit iOS and Android apps for App Store and Google Play submission, investigate rejection messages, and prepare review evidence. Används vid appbutiker, App Review, nekad app, Play Console och lanseringsgranskning."
+description: "Audit iOS and Android apps for App Store and Google Play submission, investigate rejection messages, and prepare review evidence. Används vid testa mobilbygget inför release, App Review, nekad app, Play Console och lanseringsgranskning."
 ---
 
 # App Store Readiness
@@ -25,6 +25,8 @@ Match the signed archive to the store record before diagnosing a rejection or re
 If there is no upload yet, identify the local candidate and record the pending console checks. For an existing submission, report the furthest state confirmed by the store and the time observed. Check the active submission before retrying a failed CI job. A previous attempt may already have reached the store.
 
 ## Review the exact candidate
+
+For release testing, use the [mobile release test protocol](references/mobile-release-tests.md) to record PASS, FAIL or UNKNOWN per build, platform and evidence source. It separates documented provider checks from our additional test cases.
 
 Use the [candidate checklist](references/candidate-checklist.md) for the applicable feature areas. For a native shell, also use its installed WebView checks: prove mobile value without the dev server, verify real backend access from the WebView, and confirm redistribution rights. A browser preview or debug build is not signed-store evidence.
 
