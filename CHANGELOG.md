@@ -2,6 +2,8 @@
 
 ## Ej utgivet
 
+- Förtydligat hur delegerade granskningar avslutas och hur ett regressionstest visar det rapporterade felet. Frågor behåller sina nummer mellan omgångar. Vid ärendeskapande kontrolleras målprojekt och beroendelänkar för att undvika felriktade ärenden och dubbletter.
+
 - Förtydligat gränsen mellan webb- och appgranskning. App-store-readiness skiljer butiksskanning från verifierad start i Android-emulator och test på fysisk telefon.
 
 - Utökat app-store-readiness med ett [testprotokoll för mobilbyggen](skills/delivery/app-store-readiness/references/mobile-release-tests.md) som skiljer [Lovables dokumenterade kontroller](docs/PROVENANCE.md#what-lovable-documents) från egna testfall och redovisar bevis per plattform och version.

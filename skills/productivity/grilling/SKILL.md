@@ -17,6 +17,8 @@ Identify unresolved user outcomes, actors, permissions, scope, success criteria,
 
 Ask a small number of independent, high-impact questions at a time using the question tool available in the current environment. Respect its actual limits; otherwise ask concisely in chat.
 
+Number questions consecutively across rounds and keep the same number for each decision when switching between chat and a question tool. If Q2 needs clarification after Q3, reuse Q2 and give the next new question Q4.
+
 Give a recommendation and a short tradeoff where helpful. Ask dependent questions after the prerequisite answer. Do useful independent investigation while waiting.
 
 Do not require every minor branch to be settled. If an answer is optional, state a reasonable assumption and proceed after giving the user an opportunity to respond. An unanswered required decision is not approval.

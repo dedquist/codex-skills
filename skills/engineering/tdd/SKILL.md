@@ -18,7 +18,7 @@ For a CSS-only or trivial reversible edit, direct visual verification may be mor
 ## Loop
 
 1. Write one behavior assertion from the requirement or an independently worked example.
-2. Run it and confirm it fails for the intended reason.
+2. Run it and confirm it fails for the intended reason. For a bug fix, exercise the existing interface before changing it. Verify the failure shows the reported behavior. A broken fixture or an import of a planned helper can fail before reaching the bug. Resolve or report that blocker first.
 3. Make the smallest implementation change that satisfies the behavior.
 4. Rerun the test.
 5. Refactor while keeping the test green; repeat for the next behavior.

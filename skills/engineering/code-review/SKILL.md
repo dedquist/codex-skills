@@ -29,7 +29,9 @@ Read the project's design system, API contracts, and relevant tests. Read [refer
 1. Behavior: missing requirements, incorrect state transitions, authorization gaps, concurrency, error handling, loading/empty states, and regressions in existing flows.
 2. Standards: documented conventions, maintainability, accessibility, runtime boundaries, and compatibility.
 
-Use separate passes yourself. Delegate only when requested or permitted by applicable instructions. Keep taste suggestions distinct from defects.
+Use separate passes yourself. Delegate only when requested or permitted by applicable instructions. For a delegated pass, give the reviewer the relevant scope and evidence. Ask them to review it directly without invoking this workflow again or delegating further. If you received such a pass, return your own findings to the requester.
+
+Keep taste suggestions distinct from defects.
 
 ## Evidence and reporting
 

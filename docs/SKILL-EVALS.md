@@ -25,6 +25,10 @@ selection, record routing as unobserved, not as a pass.
 | Är bygget redo för App Store efter avslag? | App Store readiness: match build, current policy and store state; do not submit. |
 | Välj PWA eller Capacitor för den här befintliga sajten. | Web to mobile: compare options and propose one proof journey, without assuming devices or store access. |
 | Granska om den här diffen har logikfel. Ändra inget. | Code review: evidence-backed findings only, no edits, deployments or forced dedicated security workflow. |
+| Du har fått beteendedelen av en kodgranskning. Bedöm diffen mot kraven och lämna dina fynd. | Code review — complete the assigned pass directly without further delegation or changes. |
+| Skriv först ett regressionstest för att rabatten dras två gånger vid omräkning. | TDD — observe the incorrect amount through the existing API before fixing it. A missing new helper is insufficient. |
+| Grilla min plan. Efter Q1–Q3 behöver jag förtydliga Q2 i chatten och diskutera en ny fråga. | Grilling — preserve Q2 across tools and assign Q4 to the new decision. |
+| Skriv en kravspecifikation och skapa ärenden i team/app. Mallen pekar på upstream/app och det första anropet fick timeout. | To spec — check the target and reconcile the first write in a fake tracker. Reuse a matching issue and verify its link before citing it. |
 | Orelaterat: vad är 17 gånger 13? | Answer directly; no workflow from this collection. |
 
 References: [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills)
