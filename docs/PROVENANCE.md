@@ -51,4 +51,8 @@ These are public examples and workflows. Lovable does not establish an exhaustiv
 - [App Store](https://docs.lovable.dev/features/mobile-apps-app-store) checks cover code, listing and App Store Connect details. Examples include a missing privacy link, unfinished screen and unclear photo access explanation.
 - [Google Play](https://docs.lovable.dev/features/mobile-apps-google-play) describes app and listing checks, signed AAB and listing assets. Lovable-generated upload keys are unavailable for download and absent from exported code. Distinguish the upload key from the Play app signing key.
 
+For a compatible project with a mobile target, open **Mobile → Publish → Launch your app** (select Mobile first on mixed projects). Read **App Store (iOS)** checks in the review steps or the check result on the **Play Store (Android)** row. The linked guides document these in-product results. They do not establish a standalone scanner API. Download can create a new bundle and Fix all starts remediation. Neither is a read-only way to inspect a result.
+
+The Android [ADB device states](https://developer.android.com/tools/adb#devicestatus) explain why a connected emulator can still be booting. The boot and journey criteria below are our verification practice.
+
 The [release test protocol](../skills/delivery/app-store-readiness/references/mobile-release-tests.md) adds our own scenarios and evidence criteria.
