@@ -8,6 +8,18 @@ Separate documented provider checks from your own scenarios. A plan or source re
 
 Check for metered simulator time before starting and stop sessions you started. Confirm the loaded revision after reload. Test installs can use preview server code while store builds use published code, even when both share real accounts and data. Verify the actual target before writes.
 
+## Store scanner for supported projects
+
+Check whether the project has a native target and the provider exposes checks for that store. Inspect the latest matching result in the mobile release flow. If available and authorized, run the documented check when evidence is missing or stale. Keep builds, uploads, automatic fixes and submission within their own authorized scope. Never assume a standalone scan command exists.
+
+Record store, timestamp, build and listing revision, the provider’s verdict, issues and a redacted link or capture. Report unavailable or unmatched results as UNKNOWN. For a web-only project, skip store checks unless a store release is planned. A scanner finding is a lead to verify against the candidate and current policy. Track scanner, runtime and console results separately.
+
+## Android emulator and physical device checks
+
+1. For local Android emulation, select the intended virtual device with `adb devices -l`. Target its serial explicitly. Within a bounded wait, verify `adb -s SERIAL shell getprop sys.boot_completed` returns `1`, the package manager responds and the screen accepts input. An attached transport alone is insufficient. For a managed simulator, verify the selected platform, responsive UI and loaded build using its available controls.
+2. Confirm the installed package and version code (locally, inspect `adb -s SERIAL shell dumpsys package PACKAGE`). Cold-start the candidate, complete a core action against the intended backend and verify the result after relaunch. Record the device profile, OS/API, build, steps and redacted evidence. A boot or system service failure leaves the app case UNKNOWN. A reproduced candidate crash on a working device is FAIL.
+3. Record a separate physical run on each target platform. Match the installed build and distribution channel on the phone, repeat the core action and exercise relevant hardware or OS permissions. Capture model, OS, expected and observed results and a redacted recording, log or tester report. If only simulated evidence exists, leave physical checks UNKNOWN. A physical run can cover the journey when emulation is blocked. Keep the emulator status separate.
+
 ## Our evidence record
 
 Copy a row per platform, case and evidence source. Record the time, revision, package or bundle ID, version/build, channel, device/OS and backend deployment in the run header. Identify any unknowns. Keep different builds separate.

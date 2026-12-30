@@ -98,7 +98,7 @@ Stjärnan anger att skillen ingår i startgruppen.
 
 | Skill | Innehåll |
 | --- | --- |
-| [launch-checklist](skills/security/launch-checklist/SKILL.md) ★ | Evidence-based checks before releasing a website or app. |
+| [launch-checklist](skills/security/launch-checklist/SKILL.md) ★ | Check website, web app and PWA launch readiness, including backend and hosting. |
 | [legal-compliance](skills/security/legal-compliance/SKILL.md) | Scope legal and privacy requirements using current primary sources. |
 | [security-review](skills/security/security-review/SKILL.md) | Evidence-based security review matched to the actual stack. |
 

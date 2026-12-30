@@ -2,6 +2,8 @@
 
 ## Ej utgivet
 
+- Förtydligat gränsen mellan webb- och appgranskning. App-store-readiness skiljer butiksskanning från verifierad start i Android-emulator och test på fysisk telefon.
+
 - Utökat app-store-readiness med ett [testprotokoll för mobilbyggen](skills/delivery/app-store-readiness/references/mobile-release-tests.md) som skiljer [Lovables dokumenterade kontroller](docs/PROVENANCE.md#what-lovable-documents) från egna testfall och redovisar bevis per plattform och version.
 
 ## 1.1.0 - 2026-12-17

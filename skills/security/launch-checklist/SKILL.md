@@ -1,11 +1,11 @@
 ---
 name: launch-checklist
-description: "Assess general release readiness; use app-store-readiness for store submission. Används vid lanseringskontroll och är vi redo att gå live."
+description: "Assess website, web app and PWA launch readiness. Use app-store-readiness for native releases. Används vid lanseringskontroll och är hemsidan redo att gå live."
 ---
 
 # Launch Checklist
 
-Establish what is ready, what must change, and what cannot yet be verified.
+For a shared web and native release, assess the site and shared services here. Report the installed app and store submission separately with `app-store-readiness`. A passing website check leaves native behavior unverified.
 
 ## Scope
 

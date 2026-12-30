@@ -178,7 +178,7 @@
     {
       "name": "launch-checklist",
       "bucket": "security",
-      "summary": "Evidence-based checks before releasing a website or app.",
+      "summary": "Check website, web app and PWA launch readiness, including backend and hosting.",
       "starter": true
     },
     {
