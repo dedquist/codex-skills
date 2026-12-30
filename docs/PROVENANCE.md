@@ -29,6 +29,10 @@ Nya arbetsflöden är browser-qa, preview-deploy och git-pr. Installerare, valid
 
 Format och upptäckt följer [Codex dokumentation](https://developers.openai.com/codex/skills/). Samlingen är ett fristående projekt och inte en officiell OpenAI-produkt.
 
+## Äldre förbättringar
+
+Fem idéer från MIT-licensierade grenar i föregångaren har anpassats till fyra befintliga arbetsflöden. [Avgränsad granskning](https://github.com/dedquist/skills/commit/13ea86f0b001448df1d5f61ccd1e0305fa5f8711) hör till code-review, [reproduktion av fel](https://github.com/dedquist/skills/commit/b4aa0877be8075388ab482b014d5d0116b2af206) till tdd och [frågenumrering](https://github.com/dedquist/skills/commit/884378a2912d5d0ad19b2e8f0cdf6fcfb8a564b4) till grilling. I to-spec gäller [kontroll av målrepo](https://github.com/dedquist/skills/commit/f8d26d83d3e121614e27e090bb3d131c79722470) och [verifiering av uppgifter vid överlämning](https://github.com/dedquist/skills/commit/a8c37a114f0a34d50b7c491b18320a84da771958) när användaren vill skapa ärenden.
+
 ## Mobilappar
 
 Den 1 december 2026 jämfördes `app-store-readiness` och `web-to-mobile-app` med fyra publicerade skills. Tabellen länkar till de granskade revisionerna. Butikskraven i avslagskatalogen har separata källor hos Apple och Google.

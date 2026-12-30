@@ -34,6 +34,10 @@ For broad refactors, use expand, migrate, contract when compatibility requires i
 
 Use the existing roadmap or issue tracker if requested; otherwise keep the plan with the spec. Create external issues only when that write is part of the user's request.
 
+Before creating issues, verify the destination project or repository owner and name against the user's request and project context. A template may point upstream. If the destination is ambiguous, keep the plan local until resolved.
+
+Check each returned link against the intended project and issue before citing it as a dependency. If a write times out or returns an unexpected link, look up the issue in the tracker. Reuse a verified match. Retry only after confirming the write failed. Flag unresolved results in the plan.
+
 ## Handoff
 
 Show the plan and open decisions clearly. Continue to implementation when already authorized. A planning-only request ends with the plan; do not impose extra signoffs for routine implementation choices.
