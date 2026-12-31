@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // SPDX-FileCopyrightText: 2026 Daniel Edquist
+import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -10,7 +11,8 @@ import { inside, LEGACY_SOURCE, MARKER, readCatalog, ROOT, SOURCE, treeDigest } 
 const HELP = [
   'Usage: node scripts/install-skills.mjs [options] [skill names]',
   '  --list                 List available skills without writing files',
-  '  --preset starter|all   Select a preset (default: starter)',
+  '  --verify SKILLS_DIR    Compare selected skill folders without writing (default: all)',
+  '  --preset starter|all   Select a preset (install default: starter)',
   '  --target PROJECT       Install into PROJECT/.agents/skills',
   '  --user                 Install into ~/.agents/skills',
   '  --dry-run              Show the validated plan without writing',
@@ -27,7 +29,7 @@ export function parseArgs(args) {
     else if (arg === '--user') options.user = true;
     else if (arg === '--dry-run') options.dryRun = true;
     else if (arg === '--replace') options.replace = true;
-    else if (arg === '--preset' || arg === '--target') {
+    else if (arg === '--preset' || arg === '--target' || arg === '--verify') {
       const value = args[++i];
       if (!value || value.startsWith('--')) throw new Error('Missing value for ' + arg);
       const key = arg.slice(2);
@@ -37,6 +39,9 @@ export function parseArgs(args) {
     else options.names.push(arg);
   }
   if (options.user && options.target) throw new Error('Choose either --user or --target');
+  if (options.verify && (options.user || options.target || options.replace || options.dryRun || options.list)) {
+    throw new Error('--verify accepts only a skill directory and an optional selection');
+  }
   if (options.preset && !['starter', 'all'].includes(options.preset)) throw new Error('Unknown preset: ' + options.preset);
   if (options.preset && options.names.length) throw new Error('Choose a preset or explicit skill names');
   return options;
@@ -52,19 +57,44 @@ function assertDirectoryOrMissing(path) {
   if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error('Expected a real directory: ' + path);
 }
 
+function checkoutHead(root) {
+  // An unpacked archive can live inside an unrelated Git checkout.
+  if (!entryExists(join(root, '.git'))) return null;
+  const git = spawnSync('git', ['--no-optional-locks', 'rev-parse', '--show-toplevel', '--verify', 'HEAD'],
+    { cwd: root, encoding: 'utf8', timeout: 3000, windowsHide: true });
+  if (git.status !== 0) return null;
+  const [top, head] = git.stdout.trimEnd().split(/\r?\n/);
+  return resolve(top) === resolve(root) && /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(head) ? head : null;
+}
+
 export function installSkills(options, { root = ROOT, userHome = homedir(), move = renameSync } = {}) {
   const catalog = readCatalog(root);
   if (options.list) return { list: catalog };
-  if (!options.user && !options.target) throw new Error('Choose --target PROJECT or --user explicitly');
+  if (!options.verify && !options.user && !options.target) throw new Error('Choose --target PROJECT or --user explicitly');
   const byName = new Map(catalog.map(item => [item.name, item]));
   const requested = options.names ?? [];
+  const preset = options.preset ?? (options.verify ? 'all' : 'starter');
   const selected = requested.length
     ? [...new Set(requested)].map(name => {
       if (!byName.has(name)) throw new Error('Unknown skill: ' + name);
       return byName.get(name);
     })
-    : catalog.filter(item => options.preset === 'all' || item.starter);
+    : catalog.filter(item => preset === 'all' || item.starter);
   if (!selected.length) throw new Error('No skills selected');
+
+  if (options.verify) {
+    const destination = resolve(options.verify);
+    if (!entryExists(destination)) throw new Error('Missing skills directory: ' + destination);
+    assertDirectoryOrMissing(destination);
+    const checks = selected.map(({ name, bucket }) => {
+      const expected = treeDigest(join(root, 'skills', bucket, name));
+      const copy = join(destination, name);
+      const actual = entryExists(copy) ? treeDigest(copy) : null;
+      const status = actual === null ? 'MISSING' : actual === expected ? 'MATCH' : 'DIFFERENT';
+      return { name, status, expected, actual };
+    });
+    return { destination, checks, checkoutHead: checkoutHead(root) };
+  }
 
   const target = resolve(options.user ? userHome : options.target);
   if (!existsSync(target) || !lstatSync(realpathSync(target)).isDirectory()) {
@@ -159,14 +189,25 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       if (result.list) for (const item of result.list) {
         console.log((item.starter ? '* ' : '  ') + item.name + ' [' + item.bucket + '] ' + item.summary);
       }
-      else {
+      else if (result.checks) {
+        console.log('Source files: ' + join(ROOT, 'skills'));
+        console.log('Checkout HEAD (working files may differ): ' + (result.checkoutHead ?? 'unknown'));
+        console.log('Compared directory: ' + result.destination);
+        for (const { name, status, expected, actual } of result.checks) {
+          console.log(status + ' ' + name + ' source=' + expected +
+            (status === 'DIFFERENT' ? ' copy=' + actual : ''));
+        }
+        const matched = result.checks.filter(check => check.status === 'MATCH').length;
+        console.log(matched + '/' + result.checks.length + ' selected skills match. Registry release and active session are unverified.');
+        if (matched !== result.checks.length) process.exitCode = 1;
+      } else {
         console.log(result.dryRun ? 'Dry run; no files written:' : 'Installed:');
         for (const item of result.plan) console.log('  ' + item.output + (item.replacing ? ' (update)' : ''));
         console.log(result.plan.length + ' skill(s). Run Codex in the target project and check skill discovery.');
       }
     }
   } catch (error) {
-    console.error('Install failed: ' + error.message);
+    console.error((process.argv.includes('--verify') ? 'Verification failed: ' : 'Install failed: ') + error.message);
     process.exitCode = 1;
   }
 }

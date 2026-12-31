@@ -39,6 +39,13 @@ Explicit anrop i lokal Codex kan göras med skillnamnet, exempelvis $break-ui. V
 
 ## Verifiering
 
-Paketering och installation testas automatiskt i detta repo. Att skillens filer är giltiga bevisar inte att den alltid väljs automatiskt eller att en framtida webbapp fungerar.
+Versionsnumret i `package.json` gäller repots privata Node-paket. Pluginen har en egen versionsserie. En ändrad referensfil kan ingå i en ny pluginrelease även när både Node-paketets version och `SKILL.md` är oförändrade.
 
-Efter installation: öppna projektet i Codex, kontrollera att skillen visas och prova en relevant uppgift. Starta om sessionen om filändringar inte upptäcks i din klient.
+| Fråga | Kontroll |
+| --- | --- |
+| Vilken källa jämför jag med? | Spara hela Git-revisionen och kontrollera `git status --short -- skills catalog.json`. `--verify` läser arbetskopians filer, även lokala ändringar. Utan identifierbar Git-kopia visas `unknown`. Spara i så fall ursprungsuppgifterna för arkivet. |
+| Vilken pluginrelease är registrerad? | Läs version och release-ID från det privata registret. Knyt en export till samma release innan du jämför dess uppackade `skills/`. Versionsnumret i en lös manifestfil räcker inte som kvitto. |
+| Vad finns på disken? | [Kör verifieringen](../README.md#kontrollera-en-kopia-utan-att-installera) för rätt sökväg och urval. Den jämför filnamn och innehåll med SHA-256, inklusive referenser. Installerarens `assets/.codex-skills-source.json` undantas. Övriga skillmappar och pluginens manifest ingår inte i jämförelsen. |
+| Vad använder chatten? | Kontrollera vilken sökväg eller plugin sessionen faktiskt läser från. Öppna den ändrade filen via den källan och prova uppgiften. Om klienten bara visar ett namn är den laddade versionen okänd. |
+
+Exempelvis kan du be den aktuella chatten att använda `$app-store-readiness` och läsa avsnittet om Androids bakåtnavigering i `references/mobile-release-tests.md`. Be om källan och vilka inmatningssätt som kontrolleras. Ett sådant prov gäller just den filen och sessionen. Automatisk aktivering behöver provas separat. Om filändringar ännu inte syns, prova i en ny session.
