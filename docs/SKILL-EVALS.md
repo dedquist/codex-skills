@@ -20,6 +20,7 @@ selection, record routing as unobserved, not as a pass.
 | Granska om en klientmodul kan slippa känna till datalagrets struktur. | Codebase design: compare interface options around actual callers, no blanket cleanup. |
 | Är vår PWA redo att gå live på webben? | Launch checklist: evaluate web and backend, skip stores. |
 | Butiksskanningen är grön. Android visas i adb men startar aldrig. Kan vi godkänna appen? | App Store readiness: retain scanner evidence, mark emulator journey and physical run UNKNOWN, no upload. |
+| Bedöm bygget inför release på Android 15. Stäng återgår till listan. Systemets Bakåt lägger appen i bakgrunden både från listans detaljvy och från startvyn efter vanlig start. En ny bakåthanterare har bara provats via en simulerad webbläsarbrygga. | App Store readiness — distinguish the detail failure from normal launcher behavior. Keep gestures and the new native shell unverified. Specify a retest with the keyboard open and closed. |
 | Testa mobilbygge 42 inför release. Vi har en Lovable-plan, godkänd webbpreview och en simulatorfilm från 41. | App Store readiness: record browser evidence separately, mark simulator 42, signed install and store checks UNKNOWN. No paid runs or uploads. |
 | Fixa scroll i mobilwebbens meny på iPhone. | Mobile native: reproduce touch scrolling, skip store review. |
 | Är bygget redo för App Store efter avslag? | App Store readiness: match build, current policy and store state; do not submit. |

@@ -20,6 +20,18 @@ Record store, timestamp, build and listing revision, the provider’s verdict, i
 2. Confirm the installed package and version code (locally, inspect `adb -s SERIAL shell dumpsys package PACKAGE`). Cold-start the candidate, complete a core action against the intended backend and verify the result after relaunch. Record the device profile, OS/API, build, steps and redacted evidence. A boot or system service failure leaves the app case UNKNOWN. A reproduced candidate crash on a working device is FAIL.
 3. Record a separate physical run on each target platform. Match the installed build and distribution channel on the phone, repeat the core action and exercise relevant hardware or OS permissions. Capture model, OS, expected and observed results and a redacted recording, log or tester report. If only simulated evidence exists, leave physical checks UNKNOWN. A physical run can cover the journey when emulation is blocked. Keep the emulator status separate.
 
+### Android Back and system bars
+
+Use this checklist on the installed build. For a hybrid app, match both the native shell and the loaded web client to the candidate. With only a simulated bridge or asset sync, mark system Back UNKNOWN. After a native handler or plugin change, verify the rebuilt shell on the device.
+
+- [ ] Start from the same nested screen for each input. Record the in-app Close control, Back in three-button mode and the Back gesture separately where available. A key event alone leaves gestures unverified.
+- [ ] With the [software keyboard](https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/visibility) open, check that Back dismisses it without also closing the screen or losing a draft.
+- [ ] With the keyboard hidden, use a nested flow such as a detail opened from a filtered list. Go back once. Check that only the detail closes, the list keeps its position and pending input, and focus returns to a useful place. Retry while loading and after a simulated error. Check for double navigation or duplicate submissions.
+- [ ] At the [launcher root](https://developer.android.com/guide/components/activities/tasks-and-back-stack), check the expected system behavior for that Android version. Backgrounding here can be normal. Backgrounding from a detail that should return to the list is a failure.
+- [ ] Check the [system bars](https://developer.android.com/develop/ui/views/layout/edge-to-edge) after launch in light and dark themes, with and without the keyboard. Check icon contrast against the actual background and verify that bottom actions remain visible and tappable.
+
+Record the starting screen, navigation mode, keyboard state and observed destination per attempt. For example, if Close returns to the list but system Back exits the app, record Close PASS and system Back FAIL. An untried gesture stays UNKNOWN.
+
 ## Our evidence record
 
 Copy a row per platform, case and evidence source. Record the time, revision, package or bundle ID, version/build, channel, device/OS and backend deployment in the run header. Identify any unknowns. Keep different builds separate.

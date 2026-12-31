@@ -2,6 +2,8 @@
 
 ## Ej utgivet
 
+- Lagt till en [checklista för Androids bakåtnavigering och systemfält](skills/delivery/app-store-readiness/references/mobile-release-tests.md#android-back-and-system-bars). Den skiljer appens stängknapp från systemknapp och gest samt visar vad som behöver provas efter ett byte av appskal.
+
 - Förtydligat hur delegerade granskningar avslutas och hur ett regressionstest visar det rapporterade felet. Frågor behåller sina nummer mellan omgångar. Vid ärendeskapande kontrolleras målprojekt och beroendelänkar för att undvika felriktade ärenden och dubbletter.
 
 - Förtydligat gränsen mellan webb- och appgranskning. App-store-readiness skiljer butiksskanning från verifierad start i Android-emulator och test på fysisk telefon.
