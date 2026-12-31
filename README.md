@@ -38,6 +38,18 @@ node scripts/install-skills.mjs --user --preset starter
 
 Använd citattecken runt målsökvägar med blanksteg. Skapa målprojektets katalog först. Projektets symlänkade .agents-kataloger eller skill-kataloger ersätts inte.
 
+### Kontrollera en kopia utan att installera
+
+Kör från den källkopia du vill jämföra med. Ange katalogen som innehåller skillmapparna. Utan urval kontrollerar `--verify` alla skills i källans katalog.
+
+~~~bash
+node scripts/install-skills.mjs --verify /sokvag/till/ditt-projekt/.agents/skills --preset starter
+node scripts/install-skills.mjs --verify ~/.agents/skills app-store-readiness
+node scripts/install-skills.mjs --verify /sokvag/till/uppackad-plugin/skills
+~~~
+
+`MATCH` betyder att filerna i den valda skillen överensstämmer. `MISSING` och `DIFFERENT` ger felkod 1. Kommandot skriver inga filer. [Så skiljer du källversion, pluginrelease och aktiv session åt](docs/USAGE.md#verifiering).
+
 ### Skydd och uppdateringar
 
 Installeraren kontrollerar hela urvalet innan något kopieras och stoppar vid en befintlig skill. Uppdatera ett tidigare installerat, oförändrat urval med:
